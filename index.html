@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victor Sudré — Engenharia de Sistemas & Produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14161a;
+    --bg-panel: #1b1e24;
+    --bg-panel-raised: #21252c;
+    --line: #2c313a;
+    --line-bright: #3a4150;
+    --amber: #ff8a3d;
+    --amber-dim: #a85c28;
+    --teal: #4fd1ae;
+    --teal-dim: #2c7a64;
+    --text: #ededea;
+    --text-dim: #9299a3;
+    --text-faint: #5b626d;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-position:-1px -1px;
+    background-attachment:fixed;
+  }
+
+  ::selection{ background:var(--amber); color:#14161a; }
+
+  a{ color:inherit; }
+
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- LED / status utilities ---------- */
+  .led{
+    width:8px; height:8px; border-radius:50%;
+    display:inline-block;
+    box-shadow:0 0 6px currentColor;
+    flex-shrink:0;
+  }
+  .led-teal{ background:var(--teal); color:var(--teal); }
+  .led-amber{ background:var(--amber); color:var(--amber); }
+  .led-gray{ background:var(--text-faint); color:var(--text-faint); box-shadow:none; }
+  .led-blink{ animation:blink 2.2s ease-in-out infinite; }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,22,26,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px;
+    font-family:var(--mono);
+    font-size:12px;
+    gap:16px;
+  }
+  .topbar .brand{ display:flex; align-items:center; gap:10px; letter-spacing:.06em; }
+  .topbar .brand b{ color:var(--amber); }
+  .topbar .top-right{ display:flex; align-items:center; gap:18px; }
+  .topbar nav{ display:flex; gap:26px; }
+  .topbar nav a{
+    text-decoration:none; color:var(--text-dim);
+    text-transform:uppercase; letter-spacing:.08em; font-size:11px;
+    transition:color .15s;
+    position:relative;
+  }
+  .topbar nav a:hover{ color:var(--text); }
+  .lang-toggle{
+    display:inline-flex; align-items:center;
+    padding:2px; border-radius:6px;
+    background:var(--bg-panel);
+    border:1px solid var(--line-bright);
+    cursor:pointer; font-size:11px; font-weight:700;
+    letter-spacing:.06em; font-family:var(--mono);
+  }
+  .lang-toggle span{
+    padding:5px 9px; border-radius:4px;
+    color:var(--text-faint);
+    transition:all .15s; user-select:none;
+  }
+  .lang-toggle span.active{ background:var(--amber); color:#14161a; }
+  @media (max-width:680px){ .topbar nav{ display:none; } }
+
+  /* ---------- HERO / BOOT PANEL ---------- */
+  .hero{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(255,138,61,.05), transparent 55%);
+    pointer-events:none;
+  }
+  .console{
+    background:var(--bg-panel);
+    border:1px solid var(--line-bright);
+    border-radius:10px;
+    padding:22px 26px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-dim);
+    max-width:560px;
+    position:relative;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  }
+  .console::before{
+    content:"";
+    position:absolute; left:0; right:0; top:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--amber), transparent);
+    animation:scan 3.6s linear infinite;
+  }
+  @keyframes scan{
+    0%{ transform:translateX(-100%); }
+    100%{ transform:translateX(100%); }
+  }
+  .console-row{ display:flex; gap:10px; align-items:baseline; margin-bottom:6px; }
+  .console-row .k{ color:var(--text-faint); }
+  .console-row .v{ color:var(--text); }
+  .console-row .v.ok{ color:var(--teal); }
+  .console .caret{ display:inline-block; width:8px; height:14px; background:var(--amber); animation:blink 1s step-end infinite; vertical-align:middle; margin-left:2px; }
+
+  .hero h1{
+    font-family:var(--mono);
+    font-weight:800;
+    font-size:clamp(38px, 6vw, 68px);
+    line-height:1.03;
+    letter-spacing:-.01em;
+    margin:28px 0 14px;
+  }
+  .hero h1 .last{ color:var(--amber); }
+  .hero .role{
+    font-family:var(--sans);
+    font-size:clamp(16px, 2vw, 20px);
+    color:var(--text-dim);
+    max-width:640px;
+    margin-bottom:30px;
+  }
+  .hero .role strong{ color:var(--text); font-weight:600; }
+
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:6px;
+    display:inline-flex; align-items:center; gap:9px;
+    transition:transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn-primary{
+    background:var(--amber); color:#14161a; font-weight:700;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(255,138,61,.5); }
+  .btn-ghost{
+    background:transparent; border:1px solid var(--line-bright); color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:76px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .sec-head{ margin-bottom:40px; max-width:640px; }
+  .sec-head .eyebrow{ margin-bottom:12px; }
+  .sec-head h2{
+    font-family:var(--mono);
+    font-size:clamp(24px, 3vw, 34px);
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .sec-head p{ color:var(--text-dim); margin-top:12px; font-size:15px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-copy p{ color:var(--text-dim); margin-bottom:16px; font-size:15.5px; }
+  .about-copy strong{ color:var(--text); font-weight:600; }
+  .about-copy a{ color:var(--amber); text-decoration:underline; text-underline-offset:3px; }
+
+  .spec-plate{
+    background:var(--bg-panel);
+    border:1px solid var(--line-bright);
+    border-radius:10px;
+    padding:20px 22px;
+    font-family:var(--mono);
+    font-size:12.5px;
+  }
+  .spec-plate .plate-title{
+    color:var(--text-faint); letter-spacing:.1em; text-transform:uppercase; font-size:11px;
+    margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed var(--line-bright);
+  }
+  .spec-row{
+    display:flex; justify-content:space-between; gap:10px;
+    padding:8px 0; border-bottom:1px solid var(--line);
+  }
+  .spec-row:last-child{ border-bottom:none; }
+  .spec-row .k{ color:var(--text-dim); }
+  .spec-row .v{ color:var(--text); text-align:right; }
+
+  /* ---------- BREAKER PANEL (SPECIALTIES) ---------- */
+  .breaker-panel{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:14px;
+  }
+  .switch{
+    background:var(--bg-panel);
+    border:1px solid var(--line-bright);
+    border-radius:8px;
+    padding:16px 16px 18px;
+    position:relative;
+    transition:border-color .2s, transform .2s, background .2s;
+  }
+  .switch:hover{ border-color:var(--amber-dim); transform:translateY(-3px); background:var(--bg-panel-raised); }
+  .switch .row1{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .switch .tag{ font-family:var(--mono); font-size:10.5px; color:var(--text-faint); letter-spacing:.08em; }
+  .switch .toggle{
+    width:34px; height:16px; border-radius:20px;
+    background:var(--teal-dim);
+    position:relative;
+    flex-shrink:0;
+  }
+  .switch .toggle::after{
+    content:""; position:absolute; top:2px; left:19px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 6px var(--teal);
+  }
+  .switch h3{ font-family:var(--sans); font-size:15.5px; font-weight:600; margin-bottom:5px; }
+  .switch p{ font-size:13px; color:var(--text-dim); }
+
+  /* ---------- PROJECT MODULES ---------- */
+  .modules{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+    gap:18px;
+  }
+  .module{
+    background:var(--bg-panel);
+    border:1px solid var(--line-bright);
+    border-radius:10px;
+    padding:20px 20px 18px;
+    position:relative;
+    display:flex; flex-direction:column;
+    transition:transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .module::before, .module::after{
+    content:""; position:absolute; width:5px; height:5px; border-radius:50%;
+    background:var(--line-bright); top:9px;
+  }
+  .module::before{ left:9px; }
+  .module::after{ right:9px; }
+  .module:hover{
+    transform:translateY(-4px);
+    border-color:var(--line-bright);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.65);
+  }
+  .module .m-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .module .m-status{ display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; }
+  .module .m-status.s-prod{ color:var(--teal); }
+  .module .m-status.s-active{ color:var(--amber); }
+  .module .m-status.s-proto{ color:var(--text-faint); }
+  .module h3{ font-size:17px; font-weight:700; margin-bottom:8px; font-family:var(--sans); }
+  .module p{ font-size:13.5px; color:var(--text-dim); flex-grow:1; margin-bottom:14px; }
+  .module .m-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:12px; border-top:1px dashed var(--line);
+    font-family:var(--mono); font-size:11px; color:var(--text-faint);
+  }
+  .module .m-foot a{ color:var(--text-dim); text-decoration:none; }
+  .module .m-foot a:hover{ color:var(--amber); }
+  .module .stack-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .chip{
+    font-family:var(--mono); font-size:10px; letter-spacing:.03em;
+    padding:3px 7px; border-radius:4px;
+    background:var(--bg-panel-raised); border:1px solid var(--line-bright);
+    color:var(--text-dim);
+  }
+  .module.featured{ border-color:var(--amber-dim); background:linear-gradient(160deg, var(--bg-panel-raised), var(--bg-panel)); grid-column:span 2; }
+  @media (max-width:680px){ .module.featured{ grid-column:span 1; } }
+
+  /* ---------- STACK TABLE ---------- */
+  .stack-groups{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:0;
+    border:1px solid var(--line-bright);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .stack-group{
+    padding:20px 22px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stack-group:last-child{ border-right:none; }
+  .stack-group .g-title{
+    font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:12px;
+  }
+  .stack-group ul{ list-style:none; }
+  .stack-group li{
+    font-size:13.5px; color:var(--text-dim);
+    padding:5px 0; display:flex; align-items:center; gap:9px;
+  }
+  .stack-group li::before{ content:"›"; color:var(--text-faint); font-family:var(--mono); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-panel{
+    background:var(--bg-panel);
+    border:1px solid var(--line-bright);
+    border-radius:12px;
+    padding:40px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;
+  }
+  .contact-panel h2{ font-family:var(--mono); font-size:26px; margin-bottom:8px; }
+  .contact-panel p{ color:var(--text-dim); font-size:14.5px; max-width:420px; }
+  .contact-links{ display:flex; gap:12px; flex-wrap:wrap; }
+
+  footer{ padding:30px 0 50px; }
+  footer .wrap{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:var(--mono); font-size:11px; color:var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="led led-teal led-blink"></span> SUDRE'S<b>_CODES</b></div>
+    <div class="top-right">
+      <nav>
+        <a href="#sobre" data-i18n="nav.about">Sobre</a>
+        <a href="#especialidades" data-i18n="nav.skills">Especialidades</a>
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+      <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+        <span data-lang="en">EN</span>
+        <span class="active" data-lang="pt">PT</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="console">
+      <div class="console-row"><span class="k">$</span><span class="v">whoami</span></div>
+      <div class="console-row"><span class="k">&gt;</span><span class="v ok" data-i18n="hero.who">victor.sudre — dev &amp; fundador</span></div>
+      <div class="console-row"><span class="k">$</span><span class="v" data-i18n="hero.cmdEdu">status --formacao</span></div>
+      <div class="console-row"><span class="k">&gt;</span><span class="v" data-i18n="hero.edu">Téc. em TI · FIAP School · 3º ano</span></div>
+      <div class="console-row"><span class="k">$</span><span class="v">status --produto elitium-erp</span></div>
+      <div class="console-row"><span class="k">&gt;</span><span class="v ok" data-i18n="hero.prod">ONLINE · em produção · multi-tenant</span><span class="caret"></span></div>
+    </div>
+
+    <h1 data-i18n="hero.h1">Sistemas que rodam<br>o dia a dia de <span class="last">verdade.</span></h1>
+    <p class="role" data-i18n="hero.role">Desenvolvedor full-stack e fundador do <strong>Elitium ERP</strong> — projeto, desenvolvo e vendo software de gestão empresarial, do banco de dados até a conversa com o cliente. Em paralelo, curso o 3º ano do Ensino Médio Técnico em TI na <strong>FIAP School</strong>.</p>
+
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#projetos" data-i18n="hero.ctaProjects">Ver projetos ↳</a>
+      <a class="btn btn-ghost" href="https://github.com/SudreScodeS" target="_blank" rel="noopener">GitHub — SudreScodeS</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="led led-amber"></span> <span data-i18n="about.tag">01 — SOBRE</span></div>
+      <h2 data-i18n="about.h2">Dev e vendedor, na mesma pessoa.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p data-i18n="about.p1">Sou brasileiro, trabalho em português no dia a dia e em inglês quando o contexto é técnico. Construo o <strong>Elitium ERP</strong>, uma plataforma de gestão empresarial em Next.js e TypeScript, com PostgreSQL/Prisma no banco, autenticação JWT, monitoramento via Sentry e um assistente de IA que combina Google Gemini e Groq com fallback em cadeia — se um provedor falha, o próximo assume.</p>
+        <p data-i18n="about.p2">Não fico só no código: também sou eu quem apresenta, negocia e implanta o sistema em clientes reais. Isso muda como eu construo — cada módulo nasce pensando em quem vai bater o olho na tela pela primeira vez, não só em quem vai ler o código depois.</p>
+        <p data-i18n="about.p3">Um exemplo concreto: <strong>Elitium-ERP-TCK</strong>, um fork sob medida para uma fabricante brasileira de cabos e conectores elétricos, com campos técnicos de produto, especificações elétricas e um sistema de <strong>Lista de Materiais (BOM)</strong> com checagem automática de estoque suficiente.</p>
+        <p data-i18n="about.p4">Fora do ERP, uso o mesmo cuidado técnico em projetos menores e mais livres — interfaces experimentais em HTML/CSS/JS, sites para artistas e fãs, e ferramentas de automação visual com Python. É o espaço onde testo ideias antes de levá-las para produção.</p>
+        <p data-i18n="about.p5">Antes do Elitium, passei 7 meses dando suporte de TI numa escola de cursos técnicos (instrumentação cirúrgica e ciências mortuárias) — atendimento a usuários, manutenção de equipamentos, instalação e configuração de sistemas. Foi ali que a proatividade e a organização viraram hábito, não só qualificação de currículo.</p>
+      </div>
+
+      <div class="spec-plate">
+        <div class="plate-title" data-i18n="spec.title">Ficha técnica</div>
+        <div class="spec-row"><span class="k" data-i18n="spec.role">Papel</span><span class="v" data-i18n="spec.roleV">Full-stack dev + fundador</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.product">Produto principal</span><span class="v">Elitium ERP</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.edu">Formação</span><span class="v" data-i18n="spec.eduV">Téc. em TI — FIAP School</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.exp">Experiência prévia</span><span class="v" data-i18n="spec.expV">Suporte de TI, 7 meses</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.repos">Repositórios públicos</span><span class="v">15</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.langs">Idiomas de trabalho</span><span class="v">PT-BR / EN</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.infra">Infra</span><span class="v">DigitalOcean + Coolify</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.since">Desde</span><span class="v">2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="especialidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="led led-amber"></span> <span data-i18n="skills.tag">02 — ESPECIALIDADES</span></div>
+      <h2 data-i18n="skills.h2">Painel de disjuntores.</h2>
+      <p data-i18n="skills.p">Tudo aqui está ligado porque é usado em produção, não porque ficaria bem no currículo.</p>
+    </div>
+
+    <div class="breaker-panel">
+      <div class="switch">
+        <div class="row1"><span class="tag">01 · CORE</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk1.h">Full-stack Next.js</h3>
+        <p data-i18n="sk1.p">Next.js + TypeScript de ponta a ponta, do App Router à API.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag" data-i18n="sk2.tag">02 · DADOS</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk2.h">Modelagem de banco</h3>
+        <p data-i18n="sk2.p">PostgreSQL com Prisma, migrações e esquemas multi-tenant.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">03 · IA</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk3.h">IA aplicada a produto</h3>
+        <p data-i18n="sk3.p">Assistentes com Gemini e Groq, cadeia de fallback e respostas estruturadas.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">04 · AUTH</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk4.h">Autenticação &amp; escopo</h3>
+        <p data-i18n="sk4.p">JWT com escopo de visibilidade (próprio/todos) embutido no token.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">05 · SEC</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk5.h">Segurança de dados</h3>
+        <p data-i18n="sk5.p">Criptografia de campo AES-256-GCM para dados sensíveis de cliente.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">06 · I18N</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk6.h">Internacionalização</h3>
+        <p data-i18n="sk6.p">next-intl com fallback multilíngue em toda a interface.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">07 · OBS</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk7.h">Observabilidade</h3>
+        <p data-i18n="sk7.p">Monitoramento de erros e performance com Sentry.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">08 · INFRA</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk8.h">Deploy multi-tenant</h3>
+        <p data-i18n="sk8.p">Um Droplet, três ambientes de cliente, Coolify e Cloudflare na frente.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">09 · UX</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk9.h">Design &amp; front-end</h3>
+        <p data-i18n="sk9.p">HTML/CSS/JS autoral para sites criativos e interfaces experimentais.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag" data-i18n="sk10.tag">10 · VENDA</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk10.h">Pré-vendas técnicas</h3>
+        <p data-i18n="sk10.p">Análise de gap, proposta comercial e apresentação direta ao cliente.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">11 · RUNTIME</span><span class="toggle"></span></div>
+        <h3>Node.js</h3>
+        <p data-i18n="sk11.p">Ambiente de execução para APIs e serviços do lado do servidor.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">12 · DB</span><span class="toggle"></span></div>
+        <h3>SQL Server &amp; MongoDB</h3>
+        <p data-i18n="sk12.p">Trânsito confortável entre banco relacional e não-relacional.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">13 · DESIGN</span><span class="toggle"></span></div>
+        <h3>Figma, Photoshop &amp; Spline</h3>
+        <p data-i18n="sk13.p">Da tela estática ao protótipo 3D interativo, antes de virar código.</p>
+      </div>
+      <div class="switch">
+        <div class="row1"><span class="tag">14 · SOFT</span><span class="toggle"></span></div>
+        <h3 data-i18n="sk14.h">Suporte &amp; atendimento</h3>
+        <p data-i18n="sk14.p">Comunicação com usuário final, trabalho em equipe e resolução de problemas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="led led-amber"></span> <span data-i18n="proj.tag">03 — PROJETOS</span></div>
+      <h2 data-i18n="proj.h2">Módulos em campo.</h2>
+      <p data-i18n="proj.p">Do sistema em produção que sustenta clientes reais aos protótipos onde testo ideias novas.</p>
+    </div>
+
+    <div class="modules">
+
+      <div class="module featured">
+        <div class="m-head">
+          <div class="m-status s-prod"><span class="led led-teal led-blink"></span> <span data-i18n="status.prod">PRODUÇÃO</span></div>
+        </div>
+        <h3>Elitium ERP</h3>
+        <p data-i18n="p1.desc">Plataforma de gestão empresarial completa: estoque, finanças, orçamentos e um assistente de IA embutido. Construída para ser vendida — não só usada internamente. Inclui fork dedicado (Elitium-ERP-TCK) para um cliente do setor elétrico, com Lista de Materiais e métricas industriais próprias.</p>
+        <div class="stack-chips">
+          <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span><span class="chip">Prisma</span><span class="chip">Gemini</span><span class="chip">Groq</span>
+        </div>
+        <div class="m-foot"><span data-i18n="p1.foot">Multi-tenant · Coolify</span><span data-i18n="p.private">repositório privado</span></div>
+      </div>
+
+      <div class="module featured">
+        <div class="m-head">
+          <div class="m-status s-prod"><span class="led led-teal led-blink"></span> <span data-i18n="status.prod">PRODUÇÃO</span></div>
+        </div>
+        <h3>PlanAI</h3>
+        <p data-i18n="p2.desc">Plataforma de planilhas inteligentes — um editor de planilhas completo na web (Univer Sheets), com importação/exportação real de Excel, um Copiloto de IA que interpreta e aplica mudanças sob confirmação, ações inteligentes locais que organizam e formatam dados sem IA, e dashboards com KPIs, gráficos e tabelas. Suporta times de até 3 pessoas com convites.</p>
+        <div class="stack-chips">
+          <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span><span class="chip">Zustand</span><span class="chip">TanStack Query</span>
+        </div>
+        <div class="m-foot"><span data-i18n="p2.foot">Docker + Prisma prontos</span><span data-i18n="p.private">repositório privado</span></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-active"><span class="led led-amber"></span> <span data-i18n="status.active">ATIVO</span></div></div>
+        <h3>Elitium-Site</h3>
+        <p data-i18n="p3.desc">Site institucional do Elitium ERP — a porta de entrada para novos clientes.</p>
+        <div class="stack-chips"><span class="chip">HTML</span></div>
+        <div class="m-foot"><span data-i18n="p3.foot">atualizado recentemente</span><a href="https://github.com/SudreScodeS/Elitium-Site" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-active"><span class="led led-amber"></span> <span data-i18n="status.active">ATIVO</span></div></div>
+        <h3>apptabs</h3>
+        <p data-i18n="p4.desc">Aplicação em TypeScript explorando arquitetura de abas/módulos reutilizáveis.</p>
+        <div class="stack-chips"><span class="chip">TypeScript</span><span class="chip">SCSS</span></div>
+        <div class="m-foot"><span data-i18n="p4.foot">projeto pessoal</span><a href="https://github.com/SudreScodeS/apptabs" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-proto"><span class="led led-gray"></span> <span data-i18n="status.tool">FERRAMENTA</span></div></div>
+        <h3>Logo Replacer Pro</h3>
+        <p data-i18n="p5.desc">Ferramenta em Python que substitui logos em qualquer produto — sacolas, embalagens, eletrônicos — com precisão profissional via linha de comando.</p>
+        <div class="stack-chips"><span class="chip">Python</span></div>
+        <div class="m-foot"><span data-i18n="p5.foot">automação visual</span><a href="https://github.com/SudreScodeS/ia" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-proto"><span class="led led-gray"></span> <span data-i18n="status.school">ESCOLAR</span></div></div>
+        <h3>Estoque</h3>
+        <p data-i18n="p6.desc">Sistema de gestão de estoque para escola, unindo interface HTML a lógica em Python.</p>
+        <div class="stack-chips"><span class="chip">HTML</span><span class="chip">Python</span><span class="chip">CSS</span></div>
+        <div class="m-foot"><span data-i18n="p6.foot">gestão escolar</span><a href="https://github.com/SudreScodeS/Estoque" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-proto"><span class="led led-gray"></span> <span data-i18n="status.creative">CRIATIVO</span></div></div>
+        <h3>Ezra</h3>
+        <p data-i18n="p7.desc">Experimento de front-end apoiado em CSS e JavaScript — laboratório de interface e interação.</p>
+        <div class="stack-chips"><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+        <div class="m-foot"><span>side project</span><a href="https://github.com/SudreScodeS/Ezra" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-proto"><span class="led led-gray"></span> <span data-i18n="status.study">ESTUDO</span></div></div>
+        <h3>Farol</h3>
+        <p data-i18n="p8.desc">Semáforo funcional construído em HTML, CSS e JavaScript puro — estado controlado por uma única variável.</p>
+        <div class="stack-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+        <div class="m-foot"><span data-i18n="p8.foot">projeto didático</span><a href="https://github.com/SudreScodeS/Farol" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-proto"><span class="led led-gray"></span> <span data-i18n="status.impact">IMPACTO</span></div></div>
+        <h3>EcoLife</h3>
+        <p data-i18n="p9.desc">Plataforma de conscientização ambiental criada para a Future Fest, propondo soluções práticas contra queimadas e poluição.</p>
+        <div class="stack-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+        <div class="m-foot"><span data-i18n="p9.foot">feira de tecnologia</span><a href="https://github.com/SudreScodeS/EcoLife" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="led led-amber"></span> <span data-i18n="stack.tag">04 — STACK</span></div>
+      <h2 data-i18n="stack.h2">Ferramentas de bancada.</h2>
+    </div>
+
+    <div class="stack-groups">
+      <div class="stack-group">
+        <div class="g-title" data-i18n="stack.g1">Produto &amp; Backend</div>
+        <ul>
+          <li>Next.js / TypeScript</li>
+          <li>Node.js</li>
+          <li data-i18n="stack.g1.l3">JWT / escopo de acesso</li>
+          <li data-i18n="stack.g1.l4">AES-256-GCM (dados sensíveis)</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <div class="g-title" data-i18n="stack.g2">Dados &amp; IA</div>
+        <ul>
+          <li>PostgreSQL + Prisma</li>
+          <li>SQL Server · MongoDB</li>
+          <li>Google Gemini · Groq</li>
+          <li data-i18n="stack.g2.l4">Python (automação)</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <div class="g-title" data-i18n="stack.g3">Infra &amp; Observabilidade</div>
+        <ul>
+          <li>DigitalOcean Droplet</li>
+          <li>Coolify (multi-tenant)</li>
+          <li>Cloudflare</li>
+          <li>Sentry</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <div class="g-title" data-i18n="stack.g4">Design &amp; Front</div>
+        <ul>
+          <li>Figma · Photoshop · Spline</li>
+          <li>next-intl (PT/EN)</li>
+          <li>HTML / CSS / JavaScript</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <h2 data-i18n="cta.h2">Bora ligar os disjuntores?</h2>
+        <p data-i18n="cta.p">Aberto a conversar sobre o Elitium ERP, parcerias técnicas ou projetos criativos.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:victor@h2oms.com" data-i18n="cta.email">E-mail ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/SudreScodeS" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer.copy">© 2026 VICTOR SUDRÉ — TODOS OS SISTEMAS OPERACIONAIS</span>
+    <span><span class="led led-teal led-blink" style="margin-right:6px;"></span><span data-i18n="footer.uptime">UPTIME OK</span></span>
+  </div>
+</footer>
+
+<script>
+  const i18n = {
+    pt: {
+      'meta.title':'Victor Sudré — Engenharia de Sistemas & Produto',
+      'nav.about':'Sobre','nav.skills':'Especialidades','nav.projects':'Projetos','nav.stack':'Stack','nav.contact':'Contato',
+      'hero.who':'victor.sudre — dev & fundador',
+      'hero.cmdEdu':'status --formacao',
+      'hero.edu':'Téc. em TI · FIAP School · 3º ano',
+      'hero.prod':'ONLINE · em produção · multi-tenant',
+      'hero.h1':'Sistemas que rodam<br>o dia a dia de <span class="last">verdade.</span>',
+      'hero.role':'Desenvolvedor full-stack e fundador do <strong>Elitium ERP</strong> — projeto, desenvolvo e vendo software de gestão empresarial, do banco de dados até a conversa com o cliente. Em paralelo, curso o 3º ano do Ensino Médio Técnico em TI na <strong>FIAP School</strong>.',
+      'hero.ctaProjects':'Ver projetos ↳',
+      'about.tag':'01 — SOBRE','about.h2':'Dev e vendedor, na mesma pessoa.',
+      'about.p1':'Sou brasileiro, trabalho em português no dia a dia e em inglês quando o contexto é técnico. Construo o <strong>Elitium ERP</strong>, uma plataforma de gestão empresarial em Next.js e TypeScript, com PostgreSQL/Prisma no banco, autenticação JWT, monitoramento via Sentry e um assistente de IA que combina Google Gemini e Groq com fallback em cadeia — se um provedor falha, o próximo assume.',
+      'about.p2':'Não fico só no código: também sou eu quem apresenta, negocia e implanta o sistema em clientes reais. Isso muda como eu construo — cada módulo nasce pensando em quem vai bater o olho na tela pela primeira vez, não só em quem vai ler o código depois.',
+      'about.p3':'Um exemplo concreto: <strong>Elitium-ERP-TCK</strong>, um fork sob medida para uma fabricante brasileira de cabos e conectores elétricos, com campos técnicos de produto, especificações elétricas e um sistema de <strong>Lista de Materiais (BOM)</strong> com checagem automática de estoque suficiente.',
+      'about.p4':'Fora do ERP, uso o mesmo cuidado técnico em projetos menores e mais livres — interfaces experimentais em HTML/CSS/JS, sites para artistas e fãs, e ferramentas de automação visual com Python. É o espaço onde testo ideias antes de levá-las para produção.',
+      'about.p5':'Antes do Elitium, passei 7 meses dando suporte de TI numa escola de cursos técnicos (instrumentação cirúrgica e ciências mortuárias) — atendimento a usuários, manutenção de equipamentos, instalação e configuração de sistemas. Foi ali que a proatividade e a organização viraram hábito, não só qualificação de currículo.',
+      'spec.title':'Ficha técnica','spec.role':'Papel','spec.roleV':'Full-stack dev + fundador',
+      'spec.product':'Produto principal','spec.edu':'Formação','spec.eduV':'Téc. em TI — FIAP School',
+      'spec.exp':'Experiência prévia','spec.expV':'Suporte de TI, 7 meses',
+      'spec.repos':'Repositórios públicos','spec.langs':'Idiomas de trabalho','spec.infra':'Infra','spec.since':'Desde',
+      'skills.tag':'02 — ESPECIALIDADES','skills.h2':'Painel de disjuntores.','skills.p':'Tudo aqui está ligado porque é usado em produção, não porque ficaria bem no currículo.',
+      'sk1.h':'Full-stack Next.js','sk1.p':'Next.js + TypeScript de ponta a ponta, do App Router à API.',
+      'sk2.tag':'02 · DADOS','sk2.h':'Modelagem de banco','sk2.p':'PostgreSQL com Prisma, migrações e esquemas multi-tenant.',
+      'sk3.h':'IA aplicada a produto','sk3.p':'Assistentes com Gemini e Groq, cadeia de fallback e respostas estruturadas.',
+      'sk4.h':'Autenticação & escopo','sk4.p':'JWT com escopo de visibilidade (próprio/todos) embutido no token.',
+      'sk5.h':'Segurança de dados','sk5.p':'Criptografia de campo AES-256-GCM para dados sensíveis de cliente.',
+      'sk6.h':'Internacionalização','sk6.p':'next-intl com fallback multilíngue em toda a interface.',
+      'sk7.h':'Observabilidade','sk7.p':'Monitoramento de erros e performance com Sentry.',
+      'sk8.h':'Deploy multi-tenant','sk8.p':'Um Droplet, três ambientes de cliente, Coolify e Cloudflare na frente.',
+      'sk9.h':'Design & front-end','sk9.p':'HTML/CSS/JS autoral para sites criativos e interfaces experimentais.',
+      'sk10.tag':'10 · VENDA','sk10.h':'Pré-vendas técnicas','sk10.p':'Análise de gap, proposta comercial e apresentação direta ao cliente.',
+      'sk11.p':'Ambiente de execução para APIs e serviços do lado do servidor.',
+      'sk12.p':'Trânsito confortável entre banco relacional e não-relacional.',
+      'sk13.p':'Da tela estática ao protótipo 3D interativo, antes de virar código.',
+      'sk14.h':'Suporte & atendimento','sk14.p':'Comunicação com usuário final, trabalho em equipe e resolução de problemas.',
+      'proj.tag':'03 — PROJETOS','proj.h2':'Módulos em campo.','proj.p':'Do sistema em produção que sustenta clientes reais aos protótipos onde testo ideias novas.',
+      'status.prod':'PRODUÇÃO','status.active':'ATIVO','status.tool':'FERRAMENTA','status.school':'ESCOLAR','status.creative':'CRIATIVO','status.study':'ESTUDO','status.impact':'IMPACTO',
+      'p.private':'repositório privado',
+      'p1.desc':'Plataforma de gestão empresarial completa: estoque, finanças, orçamentos e um assistente de IA embutido. Construída para ser vendida — não só usada internamente. Inclui fork dedicado (Elitium-ERP-TCK) para um cliente do setor elétrico, com Lista de Materiais e métricas industriais próprias.',
+      'p1.foot':'Multi-tenant · Coolify',
+      'p2.desc':'Plataforma de planilhas inteligentes — um editor de planilhas completo na web (Univer Sheets), com importação/exportação real de Excel, um Copiloto de IA que interpreta e aplica mudanças sob confirmação, ações inteligentes locais que organizam e formatam dados sem IA, e dashboards com KPIs, gráficos e tabelas. Suporta times de até 3 pessoas com convites.',
+      'p2.foot':'Docker + Prisma prontos',
+      'p3.desc':'Site institucional do Elitium ERP — a porta de entrada para novos clientes.','p3.foot':'atualizado recentemente',
+      'p4.desc':'Aplicação em TypeScript explorando arquitetura de abas/módulos reutilizáveis.','p4.foot':'projeto pessoal',
+      'p5.desc':'Ferramenta em Python que substitui logos em qualquer produto — sacolas, embalagens, eletrônicos — com precisão profissional via linha de comando.','p5.foot':'automação visual',
+      'p6.desc':'Sistema de gestão de estoque para escola, unindo interface HTML a lógica em Python.','p6.foot':'gestão escolar',
+      'p7.desc':'Experimento de front-end apoiado em CSS e JavaScript — laboratório de interface e interação.',
+      'p8.desc':'Semáforo funcional construído em HTML, CSS e JavaScript puro — estado controlado por uma única variável.','p8.foot':'projeto didático',
+      'p9.desc':'Plataforma de conscientização ambiental criada para a Future Fest, propondo soluções práticas contra queimadas e poluição.','p9.foot':'feira de tecnologia',
+      'stack.tag':'04 — STACK','stack.h2':'Ferramentas de bancada.',
+      'stack.g1':'Produto & Backend','stack.g1.l3':'JWT / escopo de acesso','stack.g1.l4':'AES-256-GCM (dados sensíveis)',
+      'stack.g2':'Dados & IA','stack.g2.l4':'Python (automação)',
+      'stack.g3':'Infra & Observabilidade','stack.g4':'Design & Front',
+      'cta.h2':'Bora ligar os disjuntores?','cta.p':'Aberto a conversar sobre o Elitium ERP, parcerias técnicas ou projetos criativos.','cta.email':'E-mail ↗',
+      'footer.copy':'© 2026 VICTOR SUDRÉ — TODOS OS SISTEMAS OPERACIONAIS','footer.uptime':'UPTIME OK',
+    },
+    en: {
+      'meta.title':'Victor Sudré — Systems & Product Engineering',
+      'nav.about':'About','nav.skills':'Skills','nav.projects':'Projects','nav.stack':'Stack','nav.contact':'Contact',
+      'hero.who':'victor.sudre — dev & founder',
+      'hero.cmdEdu':'status --education',
+      'hero.edu':'IT Tech · FIAP School · Year 3',
+      'hero.prod':'ONLINE · in production · multi-tenant',
+      'hero.h1':'Systems that run<br>the day-to-day for <span class="last">real.</span>',
+      'hero.role':'Full-stack developer and founder of <strong>Elitium ERP</strong> — I design, build, and sell business management software, from the database to the conversation with the client. In parallel, I\'m in year 3 of a Technical High School in IT at <strong>FIAP School</strong>.',
+      'hero.ctaProjects':'View projects ↳',
+      'about.tag':'01 — ABOUT','about.h2':'Developer and seller, same person.',
+      'about.p1':'I\'m Brazilian — I work in Portuguese day to day and in English when the context is technical. I build <strong>Elitium ERP</strong>, a business management platform in Next.js and TypeScript, with PostgreSQL/Prisma, JWT auth, Sentry monitoring, and an AI assistant that chains Google Gemini and Groq with fallback — if one provider fails, the next takes over.',
+      'about.p2':'I don\'t stop at the code: I\'m also the one who presents, negotiates, and deploys the system for real clients. That changes how I build — every module starts with whoever will see the screen for the first time, not only whoever will read the code later.',
+      'about.p3':'A concrete example: <strong>Elitium-ERP-TCK</strong>, a tailored fork for a Brazilian manufacturer of cables and electrical connectors, with technical product fields, electrical specs, and a <strong>Bill of Materials (BOM)</strong> system with automatic stock-sufficiency checks.',
+      'about.p4':'Outside the ERP, I bring the same technical care to smaller, freer projects — experimental HTML/CSS/JS interfaces, sites for artists and fans, and visual automation tools in Python. That\'s where I test ideas before taking them to production.',
+      'about.p5':'Before Elitium, I spent 7 months doing IT support at a technical school (surgical instrumentation and mortuary sciences) — user support, equipment maintenance, system install and setup. That\'s where proactivity and organization became habit, not just a résumé line.',
+      'spec.title':'Spec sheet','spec.role':'Role','spec.roleV':'Full-stack dev + founder',
+      'spec.product':'Main product','spec.edu':'Education','spec.eduV':'IT Tech — FIAP School',
+      'spec.exp':'Prior experience','spec.expV':'IT support, 7 months',
+      'spec.repos':'Public repos','spec.langs':'Working languages','spec.infra':'Infra','spec.since':'Since',
+      'skills.tag':'02 — SKILLS','skills.h2':'Breaker panel.','skills.p':'Everything here is on because it ships in production — not because it looks good on a résumé.',
+      'sk1.h':'Full-stack Next.js','sk1.p':'Next.js + TypeScript end to end, from App Router to API.',
+      'sk2.tag':'02 · DATA','sk2.h':'Database modeling','sk2.p':'PostgreSQL with Prisma, migrations, and multi-tenant schemas.',
+      'sk3.h':'AI applied to product','sk3.p':'Assistants with Gemini and Groq, fallback chains, and structured answers.',
+      'sk4.h':'Auth & scope','sk4.p':'JWT with visibility scope (own/all) embedded in the token.',
+      'sk5.h':'Data security','sk5.p':'AES-256-GCM field encryption for sensitive client data.',
+      'sk6.h':'Internationalization','sk6.p':'next-intl with multilingual fallback across the UI.',
+      'sk7.h':'Observability','sk7.p':'Error and performance monitoring with Sentry.',
+      'sk8.h':'Multi-tenant deploy','sk8.p':'One Droplet, three client environments, Coolify and Cloudflare in front.',
+      'sk9.h':'Design & front-end','sk9.p':'Custom HTML/CSS/JS for creative sites and experimental UIs.',
+      'sk10.tag':'10 · SALES','sk10.h':'Technical pre-sales','sk10.p':'Gap analysis, commercial proposal, and direct client presentation.',
+      'sk11.p':'Runtime for APIs and server-side services.',
+      'sk12.p':'Comfortable moving between relational and non-relational databases.',
+      'sk13.p':'From static screen to interactive 3D prototype, before it becomes code.',
+      'sk14.h':'Support & service','sk14.p':'End-user communication, teamwork, and problem-solving.',
+      'proj.tag':'03 — PROJECTS','proj.h2':'Modules in the field.','proj.p':'From production systems that serve real clients to prototypes where I test new ideas.',
+      'status.prod':'PRODUCTION','status.active':'ACTIVE','status.tool':'TOOL','status.school':'SCHOOL','status.creative':'CREATIVE','status.study':'STUDY','status.impact':'IMPACT',
+      'p.private':'private repo',
+      'p1.desc':'Full business management platform: inventory, finance, quotes, and a built-in AI assistant. Built to be sold — not just used internally. Includes a dedicated fork (Elitium-ERP-TCK) for an electrical-sector client, with Bill of Materials and industry-specific metrics.',
+      'p1.foot':'Multi-tenant · Coolify',
+      'p2.desc':'Smart spreadsheet platform — a full web spreadsheet editor (Univer Sheets), with real Excel import/export, an AI Copilot that interprets and applies changes on confirmation, local smart actions that organize and format data without AI, and dashboards with KPIs, charts, and tables. Supports teams of up to 3 with invites.',
+      'p2.foot':'Docker + Prisma ready',
+      'p3.desc':'Institutional site for Elitium ERP — the front door for new clients.','p3.foot':'updated recently',
+      'p4.desc':'TypeScript app exploring reusable tab/module architecture.','p4.foot':'personal project',
+      'p5.desc':'Python tool that replaces logos on any product — bags, packaging, electronics — with professional precision via CLI.','p5.foot':'visual automation',
+      'p6.desc':'School inventory management system, combining an HTML interface with Python logic.','p6.foot':'school management',
+      'p7.desc':'Front-end experiment built with CSS and JavaScript — a lab for interface and interaction.',
+      'p8.desc':'Working traffic light built in plain HTML, CSS, and JavaScript — state driven by a single variable.','p8.foot':'learning project',
+      'p9.desc':'Environmental awareness platform built for Future Fest, proposing practical solutions against wildfires and pollution.','p9.foot':'tech fair',
+      'stack.tag':'04 — STACK','stack.h2':'Bench tools.',
+      'stack.g1':'Product & Backend','stack.g1.l3':'JWT / access scope','stack.g1.l4':'AES-256-GCM (sensitive data)',
+      'stack.g2':'Data & AI','stack.g2.l4':'Python (automation)',
+      'stack.g3':'Infra & Observability','stack.g4':'Design & Front',
+      'cta.h2':'Ready to flip the breakers?','cta.p':'Open to talk about Elitium ERP, technical partnerships, or creative projects.','cta.email':'Email ↗',
+      'footer.copy':'© 2026 VICTOR SUDRÉ — ALL SYSTEMS OPERATIONAL','footer.uptime':'UPTIME OK',
+    }
+  };
+
+  function setLang(lang) {
+    localStorage.setItem('sudre-lang', lang);
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    const t = i18n[lang];
+    if (t['meta.title']) document.title = t['meta.title'];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = t[key];
+        } else if (el.querySelector('svg')) {
+          const svg = el.querySelector('svg');
+          el.innerHTML = svg.outerHTML + ' ' + t[key];
+        } else {
+          el.innerHTML = t[key];
+        }
+      }
+    });
+    document.querySelectorAll('#langToggle span').forEach(s => {
+      s.classList.toggle('active', s.dataset.lang === lang);
+    });
+  }
+
+  document.getElementById('langToggle').addEventListener('click', e => {
+    const btn = e.target.closest('[data-lang]');
+    if (!btn) return;
+    setLang(btn.dataset.lang);
+  });
+
+  const savedLang = localStorage.getItem('sudre-lang') || 'pt';
+  setLang(savedLang);
+</script>
+
+</body>
+</html>
