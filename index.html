@@ -4,11 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Victor Sudré — Engenharia de Sistemas & Produto</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-dark.png" id="favicon">
+<link rel="apple-touch-icon" href="favicon-dark.png" id="appleTouchIcon">
+<meta name="theme-color" content="#14161a" id="themeColor">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = localStorage.getItem('sudre-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var icon = t === 'light' ? 'favicon-light.png' : 'favicon-dark.png';
+    var fav = document.getElementById('favicon');
+    var apple = document.getElementById('appleTouchIcon');
+    if (fav) fav.href = icon;
+    if (apple) apple.href = icon;
+    var tc = document.getElementById('themeColor');
+    if (tc) tc.content = t === 'light' ? '#eef0f3' : '#14161a';
+  })();
+</script>
 <style>
-  :root{
+  :root,
+  [data-theme="dark"]{
     --bg: #14161a;
     --bg-panel: #1b1e24;
     --bg-panel-raised: #21252c;
@@ -21,8 +38,29 @@
     --text: #ededea;
     --text-dim: #9299a3;
     --text-faint: #5b626d;
+    --topbar-bg: rgba(20,22,26,.88);
+    --hero-wash: rgba(255,138,61,.05);
+    --selection-fg: #14161a;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  [data-theme="light"]{
+    --bg: #eef0f3;
+    --bg-panel: #ffffff;
+    --bg-panel-raised: #f7f8fa;
+    --line: #d5d9e0;
+    --line-bright: #c0c6d0;
+    --amber: #e56f1f;
+    --amber-dim: #b45514;
+    --teal: #1f9a78;
+    --teal-dim: #167a5e;
+    --text: #1a1d23;
+    --text-dim: #5a6270;
+    --text-faint: #8a93a1;
+    --topbar-bg: rgba(238,240,243,.9);
+    --hero-wash: rgba(229,111,31,.06);
+    --selection-fg: #ffffff;
   }
 
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -47,7 +85,7 @@
     background-attachment:fixed;
   }
 
-  ::selection{ background:var(--amber); color:#14161a; }
+  ::selection{ background:var(--amber); color:var(--selection-fg); }
 
   a{ color:inherit; }
 
@@ -89,7 +127,7 @@
   /* ---------- TOP BAR ---------- */
   .topbar{
     position:sticky; top:0; z-index:50;
-    background:rgba(20,22,26,.88);
+    background:var(--topbar-bg);
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
@@ -100,9 +138,17 @@
     font-size:12px;
     gap:16px;
   }
-  .topbar .brand{ display:flex; align-items:center; gap:10px; letter-spacing:.06em; }
-  .topbar .brand b{ color:var(--amber); }
-  .topbar .top-right{ display:flex; align-items:center; gap:18px; }
+  .topbar .brand{
+    display:flex; align-items:center; gap:10px;
+    text-decoration:none; color:inherit;
+  }
+  .topbar .brand-logo{
+    height:28px; width:auto; display:block;
+  }
+  .topbar .brand-logo.logo-light{ display:none; }
+  [data-theme="light"] .topbar .brand-logo.logo-dark{ display:none; }
+  [data-theme="light"] .topbar .brand-logo.logo-light{ display:block; }
+  .topbar .top-right{ display:flex; align-items:center; gap:14px; }
   .topbar nav{ display:flex; gap:26px; }
   .topbar nav a{
     text-decoration:none; color:var(--text-dim);
@@ -111,7 +157,8 @@
     position:relative;
   }
   .topbar nav a:hover{ color:var(--text); }
-  .lang-toggle{
+  .lang-toggle,
+  .theme-toggle{
     display:inline-flex; align-items:center;
     padding:2px; border-radius:6px;
     background:var(--bg-panel);
@@ -119,12 +166,14 @@
     cursor:pointer; font-size:11px; font-weight:700;
     letter-spacing:.06em; font-family:var(--mono);
   }
-  .lang-toggle span{
+  .lang-toggle span,
+  .theme-toggle span{
     padding:5px 9px; border-radius:4px;
     color:var(--text-faint);
     transition:all .15s; user-select:none;
   }
-  .lang-toggle span.active{ background:var(--amber); color:#14161a; }
+  .lang-toggle span.active,
+  .theme-toggle span.active{ background:var(--amber); color:var(--selection-fg); }
   @media (max-width:680px){ .topbar nav{ display:none; } }
 
   /* ---------- HERO / BOOT PANEL ---------- */
@@ -137,9 +186,18 @@
   .hero::before{
     content:"";
     position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(255,138,61,.05), transparent 55%);
+    background:linear-gradient(180deg, var(--hero-wash), transparent 55%);
     pointer-events:none;
   }
+  .hero-logo{
+    display:block;
+    width:clamp(140px, 22vw, 220px);
+    height:auto;
+    margin-bottom:8px;
+  }
+  .hero-logo.logo-light{ display:none; }
+  [data-theme="light"] .hero-logo.logo-dark{ display:none; }
+  [data-theme="light"] .hero-logo.logo-light{ display:block; }
   .console{
     background:var(--bg-panel);
     border:1px solid var(--line-bright);
@@ -199,7 +257,7 @@
     transition:transform .15s, box-shadow .15s, background .15s;
   }
   .btn-primary{
-    background:var(--amber); color:#14161a; font-weight:700;
+    background:var(--amber); color:var(--selection-fg); font-weight:700;
   }
   .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(255,138,61,.5); }
   .btn-ghost{
@@ -383,7 +441,10 @@
 
 <div class="topbar">
   <div class="wrap">
-    <div class="brand"><span class="led led-teal led-blink"></span> SUDRE'S<b>_CODES</b></div>
+    <a class="brand" href="#" aria-label="Sudre's Codes">
+      <img class="brand-logo logo-dark" src="LogoE-VS.png" alt="VS" height="28" width="65">
+      <img class="brand-logo logo-light" src="LogoC-VS.png" alt="VS" height="28" width="65">
+    </a>
     <div class="top-right">
       <nav>
         <a href="#sobre" data-i18n="nav.about">Sobre</a>
@@ -392,6 +453,10 @@
         <a href="#stack" data-i18n="nav.stack">Stack</a>
         <a href="#contato" data-i18n="nav.contact">Contato</a>
       </nav>
+      <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
+        <span data-theme-btn="light" data-i18n="theme.light">CLARO</span>
+        <span class="active" data-theme-btn="dark" data-i18n="theme.dark">ESCURO</span>
+      </div>
       <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
         <span data-lang="en">EN</span>
         <span class="active" data-lang="pt">PT</span>
@@ -402,6 +467,8 @@
 
 <header class="hero">
   <div class="wrap">
+    <img class="hero-logo logo-dark" src="LogoE-VS.png" alt="Victor Sudré">
+    <img class="hero-logo logo-light" src="LogoC-VS.png" alt="Victor Sudré">
     <div class="console">
       <div class="console-row"><span class="k">$</span><span class="v">whoami</span></div>
       <div class="console-row"><span class="k">&gt;</span><span class="v ok" data-i18n="hero.who">victor.sudre — dev &amp; fundador</span></div>
@@ -704,6 +771,7 @@
     pt: {
       'meta.title':'Victor Sudré — Engenharia de Sistemas & Produto',
       'nav.about':'Sobre','nav.skills':'Especialidades','nav.projects':'Projetos','nav.stack':'Stack','nav.contact':'Contato',
+      'theme.light':'CLARO','theme.dark':'ESCURO',
       'hero.who':'victor.sudre — dev & fundador',
       'hero.cmdEdu':'status --formacao',
       'hero.edu':'Téc. em TI · FIAP School · 3º ano',
@@ -760,6 +828,7 @@
     en: {
       'meta.title':'Victor Sudré — Systems & Product Engineering',
       'nav.about':'About','nav.skills':'Skills','nav.projects':'Projects','nav.stack':'Stack','nav.contact':'Contact',
+      'theme.light':'LIGHT','theme.dark':'DARK',
       'hero.who':'victor.sudre — dev & founder',
       'hero.cmdEdu':'status --education',
       'hero.edu':'IT Tech · FIAP School · Year 3',
@@ -814,6 +883,34 @@
       'footer.copy':'© 2026 VICTOR SUDRÉ — ALL SYSTEMS OPERATIONAL','footer.uptime':'UPTIME OK',
     }
   };
+
+  function setTheme(theme) {
+    localStorage.setItem('sudre-theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('#themeToggle span').forEach(s => {
+      s.classList.toggle('active', s.dataset.themeBtn === theme);
+    });
+    const icon = theme === 'light' ? 'favicon-light.png' : 'favicon-dark.png';
+    const favicon = document.getElementById('favicon');
+    const apple = document.getElementById('appleTouchIcon');
+    const themeColor = document.getElementById('themeColor');
+    if (favicon) {
+      const next = favicon.cloneNode(true);
+      next.href = icon + '?v=' + theme;
+      favicon.parentNode.replaceChild(next, favicon);
+    }
+    if (apple) apple.href = icon;
+    if (themeColor) themeColor.content = theme === 'light' ? '#eef0f3' : '#14161a';
+  }
+
+  document.getElementById('themeToggle').addEventListener('click', e => {
+    const btn = e.target.closest('[data-theme-btn]');
+    if (!btn) return;
+    setTheme(btn.dataset.themeBtn);
+  });
+
+  const savedTheme = localStorage.getItem('sudre-theme') || 'dark';
+  setTheme(savedTheme);
 
   function setLang(lang) {
     localStorage.setItem('sudre-lang', lang);
