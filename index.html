@@ -500,7 +500,7 @@
         <p data-i18n="about.p1">Sou brasileiro, trabalho em português no dia a dia e em inglês quando o contexto é técnico. Construo o <strong>Elitium ERP</strong>, uma plataforma de gestão empresarial em Next.js e TypeScript, com PostgreSQL/Prisma no banco, autenticação JWT, monitoramento via Sentry e um assistente de IA que combina Google Gemini e Groq com fallback em cadeia — se um provedor falha, o próximo assume.</p>
         <p data-i18n="about.p2">Não fico só no código: também sou eu quem apresenta, negocia e implanta o sistema em clientes reais. Isso muda como eu construo — cada módulo nasce pensando em quem vai bater o olho na tela pela primeira vez, não só em quem vai ler o código depois.</p>
         <p data-i18n="about.p3">Um exemplo concreto: <strong>Elitium-ERP-TCK</strong>, um fork sob medida para uma fabricante brasileira de cabos e conectores elétricos, com campos técnicos de produto, especificações elétricas e um sistema de <strong>Lista de Materiais (BOM)</strong> com checagem automática de estoque suficiente.</p>
-        <p data-i18n="about.p4">Fora do ERP, uso o mesmo cuidado técnico em projetos menores e mais livres — interfaces experimentais em HTML/CSS/JS, sites para artistas e fãs, e ferramentas de automação visual com Python. É o espaço onde testo ideias antes de levá-las para produção.</p>
+        <p data-i18n="about.p4">Fora do ERP, entrego o mesmo cuidado em sistemas de pedidos (como o <strong>Basiquinho</strong>), agendamento multi-tenant (<strong>GeSis</strong>), sites institucionais para clientes e landings de produto — além de experimentos em HTML/CSS/JS e automação em Python.</p>
         <p data-i18n="about.p5">Antes do Elitium, passei 7 meses dando suporte de TI numa escola de cursos técnicos (instrumentação cirúrgica e ciências mortuárias) — atendimento a usuários, manutenção de equipamentos, instalação e configuração de sistemas. Foi ali que a proatividade e a organização viraram hábito, não só qualificação de currículo.</p>
       </div>
 
@@ -510,7 +510,7 @@
         <div class="spec-row"><span class="k" data-i18n="spec.product">Produto principal</span><span class="v">Elitium ERP</span></div>
         <div class="spec-row"><span class="k" data-i18n="spec.edu">Formação</span><span class="v" data-i18n="spec.eduV">Téc. em TI — FIAP School</span></div>
         <div class="spec-row"><span class="k" data-i18n="spec.exp">Experiência prévia</span><span class="v" data-i18n="spec.expV">Suporte de TI, 7 meses</span></div>
-        <div class="spec-row"><span class="k" data-i18n="spec.repos">Repositórios públicos</span><span class="v">15</span></div>
+        <div class="spec-row"><span class="k" data-i18n="spec.repos">Repositórios públicos</span><span class="v">18</span></div>
         <div class="spec-row"><span class="k" data-i18n="spec.langs">Idiomas de trabalho</span><span class="v">PT-BR / EN</span></div>
         <div class="spec-row"><span class="k" data-i18n="spec.infra">Infra</span><span class="v">DigitalOcean + Coolify</span></div>
         <div class="spec-row"><span class="k" data-i18n="spec.since">Desde</span><span class="v">2024</span></div>
@@ -628,12 +628,52 @@
         <div class="m-head">
           <div class="m-status s-prod"><span class="led led-teal led-blink"></span> <span data-i18n="status.prod">PRODUÇÃO</span></div>
         </div>
+        <h3>O Basiquinho</h3>
+        <p data-i18n="p10.desc">Sistema de pedidos para hamburgueria artesanal: cardápio, carrinho, checkout com PIX, comprovantes autenticados, painel admin, delivery via Uber Moto e app Android com Capacitor. Segurança com JWT, rate limit e RLS no Supabase.</p>
+        <div class="stack-chips">
+          <span class="chip">Next.js 15</span><span class="chip">React 19</span><span class="chip">Prisma</span><span class="chip">Supabase</span><span class="chip">Auth.js</span><span class="chip">Capacitor</span>
+        </div>
+        <div class="m-foot"><span data-i18n="p10.foot">Pedidos · PIX · Render</span><span data-i18n="p.private">repositório privado</span></div>
+      </div>
+
+      <div class="module featured">
+        <div class="m-head">
+          <div class="m-status s-prod"><span class="led led-teal led-blink"></span> <span data-i18n="status.prod">PRODUÇÃO</span></div>
+        </div>
         <h3>PlanAI</h3>
         <p data-i18n="p2.desc">Plataforma de planilhas inteligentes — um editor de planilhas completo na web (Univer Sheets), com importação/exportação real de Excel, um Copiloto de IA que interpreta e aplica mudanças sob confirmação, ações inteligentes locais que organizam e formatam dados sem IA, e dashboards com KPIs, gráficos e tabelas. Suporta times de até 3 pessoas com convites.</p>
         <div class="stack-chips">
           <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span><span class="chip">Zustand</span><span class="chip">TanStack Query</span>
         </div>
-        <div class="m-foot"><span data-i18n="p2.foot">Docker + Prisma prontos</span><span data-i18n="p.private">repositório privado</span></div>
+        <div class="m-foot"><span data-i18n="p2.foot">Demo online · Docker pronto</span><span data-i18n="p.private">repositório privado</span></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head">
+          <div class="m-status s-active"><span class="led led-amber"></span> <span data-i18n="status.active">ATIVO</span></div>
+        </div>
+        <h3>GeSis Agenda</h3>
+        <p data-i18n="p11.desc">Sistema de agendamento multi-tenant para clínicas, salões e consultorias: site editorial do tenant, calendário tipo Google, soft-gate de login, painel admin (KPIs, agenda, catálogo, finanças) e área do profissional com disponibilidade.</p>
+        <div class="stack-chips">
+          <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">JSON persist</span><span class="chip">Multi-tenant</span>
+        </div>
+        <div class="m-foot"><span data-i18n="p11.foot">Demo · clínica / salão</span><span data-i18n="p.private">repositório privado</span></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-active"><span class="led led-amber"></span> <span data-i18n="status.active">ATIVO</span></div></div>
+        <h3>Clínica Vida Plena</h3>
+        <p data-i18n="p12.desc">Site institucional estático para clínica — modo claro/escuro, formulário de contato via Web3Forms e CTA WhatsApp. Pronto para Cloudflare Pages e GitHub Pages.</p>
+        <div class="stack-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+        <div class="m-foot"><span data-i18n="p12.foot">cliente · institucional</span><a href="https://github.com/SudreScodeS/InfoSite" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-active"><span class="led led-amber"></span> <span data-i18n="status.active">ATIVO</span></div></div>
+        <h3>PlanAI-Site</h3>
+        <p data-i18n="p13.desc">Landing do PlanAI — apresentação do produto com dashboard, gráficos, copiloto e colaboração, em PT/EN.</p>
+        <div class="stack-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+        <div class="m-foot"><span data-i18n="p13.foot">landing · PT/EN</span><a href="https://github.com/SudreScodeS/PlanAI-Site" target="_blank" rel="noopener">github ↗</a></div>
       </div>
 
       <div class="module">
@@ -642,6 +682,14 @@
         <p data-i18n="p3.desc">Site institucional do Elitium ERP — a porta de entrada para novos clientes.</p>
         <div class="stack-chips"><span class="chip">HTML</span></div>
         <div class="m-foot"><span data-i18n="p3.foot">atualizado recentemente</span><a href="https://github.com/SudreScodeS/Elitium-Site" target="_blank" rel="noopener">github ↗</a></div>
+      </div>
+
+      <div class="module">
+        <div class="m-head"><div class="m-status s-active"><span class="led led-amber"></span> <span data-i18n="status.active">ATIVO</span></div></div>
+        <h3>Portfólio (leads)</h3>
+        <p data-i18n="p14.desc">Site comercial com carrosséis de screenshots por tipo de projeto (sites, pedidos, ERP, agendamento, personalizado) e tabela de preços em BRL/USD — feito para enviar às leads.</p>
+        <div class="stack-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+        <div class="m-foot"><span data-i18n="p14.foot">PT/EN · preços</span><a href="https://github.com/SudreScodeS/Portifolio" target="_blank" rel="noopener">github ↗</a></div>
       </div>
 
       <div class="module">
@@ -709,14 +757,14 @@
         <ul>
           <li>Next.js / TypeScript</li>
           <li>Node.js</li>
-          <li data-i18n="stack.g1.l3">JWT / escopo de acesso</li>
+          <li data-i18n="stack.g1.l3">JWT / Auth.js / escopo</li>
           <li data-i18n="stack.g1.l4">AES-256-GCM (dados sensíveis)</li>
         </ul>
       </div>
       <div class="stack-group">
         <div class="g-title" data-i18n="stack.g2">Dados &amp; IA</div>
         <ul>
-          <li>PostgreSQL + Prisma</li>
+          <li>PostgreSQL + Prisma · Supabase</li>
           <li>SQL Server · MongoDB</li>
           <li>Google Gemini · Groq</li>
           <li data-i18n="stack.g2.l4">Python (automação)</li>
@@ -749,7 +797,7 @@
     <div class="contact-panel">
       <div>
         <h2 data-i18n="cta.h2">Bora ligar os disjuntores?</h2>
-        <p data-i18n="cta.p">Aberto a conversar sobre o Elitium ERP, parcerias técnicas ou projetos criativos.</p>
+        <p data-i18n="cta.p">Aberto a conversar sobre ERP, pedidos, agendamento, sites para clientes ou parcerias técnicas.</p>
       </div>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:victor@h2oms.com" data-i18n="cta.email">E-mail ↗</a>
@@ -783,7 +831,7 @@
       'about.p1':'Sou brasileiro, trabalho em português no dia a dia e em inglês quando o contexto é técnico. Construo o <strong>Elitium ERP</strong>, uma plataforma de gestão empresarial em Next.js e TypeScript, com PostgreSQL/Prisma no banco, autenticação JWT, monitoramento via Sentry e um assistente de IA que combina Google Gemini e Groq com fallback em cadeia — se um provedor falha, o próximo assume.',
       'about.p2':'Não fico só no código: também sou eu quem apresenta, negocia e implanta o sistema em clientes reais. Isso muda como eu construo — cada módulo nasce pensando em quem vai bater o olho na tela pela primeira vez, não só em quem vai ler o código depois.',
       'about.p3':'Um exemplo concreto: <strong>Elitium-ERP-TCK</strong>, um fork sob medida para uma fabricante brasileira de cabos e conectores elétricos, com campos técnicos de produto, especificações elétricas e um sistema de <strong>Lista de Materiais (BOM)</strong> com checagem automática de estoque suficiente.',
-      'about.p4':'Fora do ERP, uso o mesmo cuidado técnico em projetos menores e mais livres — interfaces experimentais em HTML/CSS/JS, sites para artistas e fãs, e ferramentas de automação visual com Python. É o espaço onde testo ideias antes de levá-las para produção.',
+      'about.p4':'Fora do ERP, entrego o mesmo cuidado em sistemas de pedidos (como o <strong>Basiquinho</strong>), agendamento multi-tenant (<strong>GeSis</strong>), sites institucionais para clientes e landings de produto — além de experimentos em HTML/CSS/JS e automação em Python.',
       'about.p5':'Antes do Elitium, passei 7 meses dando suporte de TI numa escola de cursos técnicos (instrumentação cirúrgica e ciências mortuárias) — atendimento a usuários, manutenção de equipamentos, instalação e configuração de sistemas. Foi ali que a proatividade e a organização viraram hábito, não só qualificação de currículo.',
       'spec.title':'Ficha técnica','spec.role':'Papel','spec.roleV':'Full-stack dev + fundador',
       'spec.product':'Produto principal','spec.edu':'Formação','spec.eduV':'Téc. em TI — FIAP School',
@@ -810,7 +858,7 @@
       'p1.desc':'Plataforma de gestão empresarial completa: estoque, finanças, orçamentos e um assistente de IA embutido. Construída para ser vendida — não só usada internamente. Inclui fork dedicado (Elitium-ERP-TCK) para um cliente do setor elétrico, com Lista de Materiais e métricas industriais próprias.',
       'p1.foot':'Multi-tenant · Coolify',
       'p2.desc':'Plataforma de planilhas inteligentes — um editor de planilhas completo na web (Univer Sheets), com importação/exportação real de Excel, um Copiloto de IA que interpreta e aplica mudanças sob confirmação, ações inteligentes locais que organizam e formatam dados sem IA, e dashboards com KPIs, gráficos e tabelas. Suporta times de até 3 pessoas com convites.',
-      'p2.foot':'Docker + Prisma prontos',
+      'p2.foot':'Demo online · Docker pronto',
       'p3.desc':'Site institucional do Elitium ERP — a porta de entrada para novos clientes.','p3.foot':'atualizado recentemente',
       'p4.desc':'Aplicação em TypeScript explorando arquitetura de abas/módulos reutilizáveis.','p4.foot':'projeto pessoal',
       'p5.desc':'Ferramenta em Python que substitui logos em qualquer produto — sacolas, embalagens, eletrônicos — com precisão profissional via linha de comando.','p5.foot':'automação visual',
@@ -818,11 +866,21 @@
       'p7.desc':'Experimento de front-end apoiado em CSS e JavaScript — laboratório de interface e interação.',
       'p8.desc':'Semáforo funcional construído em HTML, CSS e JavaScript puro — estado controlado por uma única variável.','p8.foot':'projeto didático',
       'p9.desc':'Plataforma de conscientização ambiental criada para a Future Fest, propondo soluções práticas contra queimadas e poluição.','p9.foot':'feira de tecnologia',
+      'p10.desc':'Sistema de pedidos para hamburgueria artesanal: cardápio, carrinho, checkout com PIX, comprovantes autenticados, painel admin, delivery via Uber Moto e app Android com Capacitor. Segurança com JWT, rate limit e RLS no Supabase.',
+      'p10.foot':'Pedidos · PIX · Render',
+      'p11.desc':'Sistema de agendamento multi-tenant para clínicas, salões e consultorias: site editorial do tenant, calendário tipo Google, soft-gate de login, painel admin (KPIs, agenda, catálogo, finanças) e área do profissional com disponibilidade.',
+      'p11.foot':'Demo · clínica / salão',
+      'p12.desc':'Site institucional estático para clínica — modo claro/escuro, formulário de contato via Web3Forms e CTA WhatsApp. Pronto para Cloudflare Pages e GitHub Pages.',
+      'p12.foot':'cliente · institucional',
+      'p13.desc':'Landing do PlanAI — apresentação do produto com dashboard, gráficos, copiloto e colaboração, em PT/EN.',
+      'p13.foot':'landing · PT/EN',
+      'p14.desc':'Site comercial com carrosséis de screenshots por tipo de projeto (sites, pedidos, ERP, agendamento, personalizado) e tabela de preços em BRL/USD — feito para enviar às leads.',
+      'p14.foot':'PT/EN · preços',
       'stack.tag':'04 — STACK','stack.h2':'Ferramentas de bancada.',
-      'stack.g1':'Produto & Backend','stack.g1.l3':'JWT / escopo de acesso','stack.g1.l4':'AES-256-GCM (dados sensíveis)',
+      'stack.g1':'Produto & Backend','stack.g1.l3':'JWT / Auth.js / escopo','stack.g1.l4':'AES-256-GCM (dados sensíveis)',
       'stack.g2':'Dados & IA','stack.g2.l4':'Python (automação)',
       'stack.g3':'Infra & Observabilidade','stack.g4':'Design & Front',
-      'cta.h2':'Bora ligar os disjuntores?','cta.p':'Aberto a conversar sobre o Elitium ERP, parcerias técnicas ou projetos criativos.','cta.email':'E-mail ↗',
+      'cta.h2':'Bora ligar os disjuntores?','cta.p':'Aberto a conversar sobre ERP, pedidos, agendamento, sites para clientes ou parcerias técnicas.','cta.email':'E-mail ↗',
       'footer.copy':'© 2026 VICTOR SUDRÉ — TODOS OS SISTEMAS OPERACIONAIS','footer.uptime':'UPTIME OK',
     },
     en: {
@@ -840,7 +898,7 @@
       'about.p1':'I\'m Brazilian — I work in Portuguese day to day and in English when the context is technical. I build <strong>Elitium ERP</strong>, a business management platform in Next.js and TypeScript, with PostgreSQL/Prisma, JWT auth, Sentry monitoring, and an AI assistant that chains Google Gemini and Groq with fallback — if one provider fails, the next takes over.',
       'about.p2':'I don\'t stop at the code: I\'m also the one who presents, negotiates, and deploys the system for real clients. That changes how I build — every module starts with whoever will see the screen for the first time, not only whoever will read the code later.',
       'about.p3':'A concrete example: <strong>Elitium-ERP-TCK</strong>, a tailored fork for a Brazilian manufacturer of cables and electrical connectors, with technical product fields, electrical specs, and a <strong>Bill of Materials (BOM)</strong> system with automatic stock-sufficiency checks.',
-      'about.p4':'Outside the ERP, I bring the same technical care to smaller, freer projects — experimental HTML/CSS/JS interfaces, sites for artists and fans, and visual automation tools in Python. That\'s where I test ideas before taking them to production.',
+      'about.p4':'Outside the ERP, I bring the same care to order systems (like <strong>Basiquinho</strong>), multi-tenant scheduling (<strong>GeSis</strong>), institutional client sites, and product landings — plus HTML/CSS/JS experiments and Python automation.',
       'about.p5':'Before Elitium, I spent 7 months doing IT support at a technical school (surgical instrumentation and mortuary sciences) — user support, equipment maintenance, system install and setup. That\'s where proactivity and organization became habit, not just a résumé line.',
       'spec.title':'Spec sheet','spec.role':'Role','spec.roleV':'Full-stack dev + founder',
       'spec.product':'Main product','spec.edu':'Education','spec.eduV':'IT Tech — FIAP School',
@@ -867,7 +925,7 @@
       'p1.desc':'Full business management platform: inventory, finance, quotes, and a built-in AI assistant. Built to be sold — not just used internally. Includes a dedicated fork (Elitium-ERP-TCK) for an electrical-sector client, with Bill of Materials and industry-specific metrics.',
       'p1.foot':'Multi-tenant · Coolify',
       'p2.desc':'Smart spreadsheet platform — a full web spreadsheet editor (Univer Sheets), with real Excel import/export, an AI Copilot that interprets and applies changes on confirmation, local smart actions that organize and format data without AI, and dashboards with KPIs, charts, and tables. Supports teams of up to 3 with invites.',
-      'p2.foot':'Docker + Prisma ready',
+      'p2.foot':'Online demo · Docker ready',
       'p3.desc':'Institutional site for Elitium ERP — the front door for new clients.','p3.foot':'updated recently',
       'p4.desc':'TypeScript app exploring reusable tab/module architecture.','p4.foot':'personal project',
       'p5.desc':'Python tool that replaces logos on any product — bags, packaging, electronics — with professional precision via CLI.','p5.foot':'visual automation',
@@ -875,11 +933,21 @@
       'p7.desc':'Front-end experiment built with CSS and JavaScript — a lab for interface and interaction.',
       'p8.desc':'Working traffic light built in plain HTML, CSS, and JavaScript — state driven by a single variable.','p8.foot':'learning project',
       'p9.desc':'Environmental awareness platform built for Future Fest, proposing practical solutions against wildfires and pollution.','p9.foot':'tech fair',
+      'p10.desc':'Order system for an artisan burger shop: menu, cart, PIX checkout, authenticated payment proofs, admin panel, Uber Moto delivery, and an Android app via Capacitor. Secured with JWT, rate limiting, and Supabase RLS.',
+      'p10.foot':'Orders · PIX · Render',
+      'p11.desc':'Multi-tenant scheduling system for clinics, salons, and consultancies: tenant editorial site, Google-style calendar, login soft-gate, admin panel (KPIs, agenda, catalog, finance), and a pro area with availability.',
+      'p11.foot':'Demo · clinic / salon',
+      'p12.desc':'Static institutional site for a clinic — light/dark mode, Web3Forms contact form, and WhatsApp CTA. Ready for Cloudflare Pages and GitHub Pages.',
+      'p12.foot':'client · institutional',
+      'p13.desc':'PlanAI landing — product presentation covering dashboard, charts, copilot, and collaboration, in PT/EN.',
+      'p13.foot':'landing · PT/EN',
+      'p14.desc':'Commercial site with screenshot carousels by project type (sites, orders, ERP, scheduling, custom) and a BRL/USD price table — built to send to leads.',
+      'p14.foot':'PT/EN · pricing',
       'stack.tag':'04 — STACK','stack.h2':'Bench tools.',
-      'stack.g1':'Product & Backend','stack.g1.l3':'JWT / access scope','stack.g1.l4':'AES-256-GCM (sensitive data)',
+      'stack.g1':'Product & Backend','stack.g1.l3':'JWT / Auth.js / scope','stack.g1.l4':'AES-256-GCM (sensitive data)',
       'stack.g2':'Data & AI','stack.g2.l4':'Python (automation)',
       'stack.g3':'Infra & Observability','stack.g4':'Design & Front',
-      'cta.h2':'Ready to flip the breakers?','cta.p':'Open to talk about Elitium ERP, technical partnerships, or creative projects.','cta.email':'Email ↗',
+      'cta.h2':'Ready to flip the breakers?','cta.p':'Open to talk about ERP, orders, scheduling, client sites, or technical partnerships.','cta.email':'Email ↗',
       'footer.copy':'© 2026 VICTOR SUDRÉ — ALL SYSTEMS OPERATIONAL','footer.uptime':'UPTIME OK',
     }
   };
